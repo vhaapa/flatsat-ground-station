@@ -7,7 +7,7 @@ function loadRadioConfig() {
         document.getElementById("bandwidth").value = cfg.bandwidth;
         document.getElementById("tx_power").value = cfg.tx_power;
     } else {
-        document.getElementById("frequency").value = 915000000;
+        document.getElementById("frequency").value = 433925000;
         document.getElementById("spreading_factor").value = 7;
         document.getElementById("bandwidth").value = 125000;
         document.getElementById("tx_power").value = 14;

@@ -77,7 +77,7 @@ def test_tx_sets_uplink_frequency_and_command_mode():
     bridge.send_raw(b"\xaa\xbb")
 
     calls = _shell_calls(dev)
-    assert "lora_freq R1 916000000" in calls
+    assert "lora_freq R1 433175000" in calls
     assert "lora_mode R1 command" in calls
 
 

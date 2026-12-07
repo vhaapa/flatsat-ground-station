@@ -84,8 +84,10 @@ APID_TC_GS_AUTH_XOR = 0x012    # 05_gs_auth_spoofing
 # parameter below must match on BOTH boards or the receiver never demodulates
 # the frame: a mismatched sync word in particular looks like a dead TX, because
 # the SX126x still reports "Success" after queueing the packet into its FIFO.
-LORA_UPLINK_HZ = 916_000_000
-LORA_DOWNLINK_HZ = 916_000_000
+# 433 MHz ISM (legal in Finland; 915/916 MHz is not, max 10 mW ERP). GS R1 ->
+# SAT R0 is the uplink, SAT R1 -> GS R0 the downlink, matching confFlatsat.sh.
+LORA_UPLINK_HZ = 433_175_000
+LORA_DOWNLINK_HZ = 433_925_000
 #: Both FlatSat boards ship their radios on the private sync word (0x12).
 LORA_SYNCWORD_TX = "private"
 LORA_SYNCWORD_RX = "private"

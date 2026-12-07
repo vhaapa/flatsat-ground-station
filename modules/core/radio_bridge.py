@@ -102,13 +102,13 @@ class RadioBridge:
             has_radio1 = getattr(self._state.device, "has_radio1", True)
 
             # Use dual mode whenever device has radio1 (CatSniffer GS), ensuring
-            # telecommands/attacks are ALWAYS transmitted on Radio 1 (the 916 MHz Uplink TX radio).
+            # telecommands/attacks are ALWAYS transmitted on Radio 1 (the 433.175 MHz Uplink TX radio).
             use_dual = has_radio1
 
             if use_dual:
                 # DUAL RADIO MODE:
-                # Transmit on Radio 1 (Telecommand @ 916 MHz) while telemetry keeps
-                # coming in on Radio 0 (915 MHz). We must NOT touch self.active_radio
+                # Transmit on Radio 1 (Telecommand @ 433.175 MHz) while telemetry keeps
+                # coming in on Radio 0 (433.925 MHz). We must NOT touch self.active_radio
                 # here: it is the user's persistent selection, and the background RX
                 # loop plus the UI both read it. Repurposing it as a transient TX
                 # target makes the RX loop switch to Radio 1 (losing telemetry),

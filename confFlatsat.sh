@@ -77,8 +77,9 @@ FLATSAT="${FLATSAT:-python3 $(dirname "$0")/flatsat_cli.py}"
 #    porque la radio que transmite en una debe emparejarse con la que escucha
 #    en la otra:
 #
-#      915 MHz -> UPLINK   (telecomandos):  GS radio 1  ->  SAT radio 0
-#      916 MHz -> DOWNLINK (telemetría):    SAT radio 1 ->  GS  radio 0
+#      433.175 MHz -> UPLINK   (telecomandos):  GS radio 1  ->  SAT radio 0
+#      433.925 MHz -> DOWNLINK (telemetría):    SAT radio 1 ->  GS  radio 0
+#    (banda ISM 433; 915/916 MHz no está permitida en Finlandia, máx. 10 dBm)
 #
 #    sf/bw/cr/power/syncword sí son idénticos en las cuatro radios. Igual que el
 #    webapp (applyLora fija freq/sf/bw/power), aquí NO fijamos el lora_mode:
@@ -86,16 +87,16 @@ FLATSAT="${FLATSAT:-python3 $(dirname "$0")/flatsat_cli.py}"
 # ---------------------------------------------------------------------------
 
 # --- Ground station: parámetros RF ---
-# R0 @ 916 MHz: RX de la telemetría que baja del satélite (downlink).
-$FLATSAT config --radio 0 --freq 916000000 --mode command  --sf 7 --bw 125 --cr 5 --power 20 --syncword private --apply -d "$GS"
-# R1 @ 915 MHz: TX de los telecomandos hacia el satélite (uplink).
-$FLATSAT config --radio 1 --freq 915000000 --mode stream   --sf 7 --bw 125 --cr 5 --power 20 --syncword private --apply -d "$GS"
+# R0 @ 433.925 MHz: RX de la telemetría que baja del satélite (downlink).
+$FLATSAT config --radio 0 --freq 433925000 --mode command  --sf 7 --bw 125 --cr 5 --power 10 --syncword private --apply -d "$GS"
+# R1 @ 433.175 MHz: TX de los telecomandos hacia el satélite (uplink).
+$FLATSAT config --radio 1 --freq 433175000 --mode stream   --sf 7 --bw 125 --cr 5 --power 10 --syncword private --apply -d "$GS"
 
 # --- Satélite: parámetros RF ---
-# R0 @ 915 MHz: RX de los telecomandos que envía la GS (uplink).
-$FLATSAT config --radio 0 --freq 915000000 --mode command  --sf 7 --bw 125 --cr 5 --power 20 --syncword private --apply -d "$SAT"
-# R1 @ 916 MHz: TX de la telemetría hacia la GS (downlink).
-$FLATSAT config --radio 1 --freq 916000000 --mode stream   --sf 7 --bw 125 --cr 5 --power 20 --syncword private --apply -d "$SAT"
+# R0 @ 433.175 MHz: RX de los telecomandos que envía la GS (uplink).
+$FLATSAT config --radio 0 --freq 433175000 --mode command  --sf 7 --bw 125 --cr 5 --power 10 --syncword private --apply -d "$SAT"
+# R1 @ 433.925 MHz: TX de la telemetría hacia la GS (downlink).
+$FLATSAT config --radio 1 --freq 433925000 --mode stream   --sf 7 --bw 125 --cr 5 --power 10 --syncword private --apply -d "$SAT"
 
 # ---------------------------------------------------------------------------
 # 2) Rol de cada placa con el comando `mode` del CLI (idéntico al webapp,
@@ -111,7 +112,7 @@ $FLATSAT config --radio 1 --freq 916000000 --mode stream   --sf 7 --bw 125 --cr 
 #
 #    NOTA: `mode ground_station` deja AMBAS radios de la GS en command, igual
 #    que el webapp. El puente de radio (RadioBridge) alterna por transmisión:
-#    TX en Radio 1 @ 915 MHz (command) y vuelve a Radio 0 @ 916 MHz para
+#    TX en Radio 1 @ 433.175 MHz (command) y vuelve a Radio 0 @ 433.925 MHz para
 #    escuchar telemetría, así que NO reactivamos stream en R1 aquí para no
 #    divergir del webapp. Las frecuencias fijadas en el paso 1 se conservan:
 #    `mode` sólo cambia el rol y el lora_mode, no la frecuencia.
@@ -180,17 +181,17 @@ ${BOLD}${MAGENTA}   ╔═══════════════════
 
         ${BOLD}GROUND STATION${RST}                                ${BOLD}SATÉLITE${RST}
    ┌──────────────────────┐                      ┌──────────────────────┐
-   │  R0  916 MHz  (RX)   │ ${CYAN}<═══ DOWNLINK ══════${RST} │  R1  916 MHz  (TX)   │
+   │ R0 433.925 MHz (RX)  │ ${CYAN}<═══ DOWNLINK ══════${RST} │ R1 433.925 MHz (TX)  │
    │      command         │ ${CYAN}     TELEMETRÍA     ${RST} │      stream          │
    │                      │                      │                      │
-   │  R1  915 MHz  (TX)   │ ${GREEN}═══ UPLINK ════════>${RST} │  R0  915 MHz  (RX)   │
+   │ R1 433.175 MHz (TX)  │ ${GREEN}═══ UPLINK ════════>${RST} │ R0 433.175 MHz (RX)  │
    │      stream          │ ${GREEN}    TELECOMANDOS    ${RST} │      command         │
    └──────────────────────┘                      └──────────────────────┘
         mode: ground_station                          mode: mission
         ${DIFF_COLOR}SDLS ${DIFFICULTY} · ${DIFF_NAME}${RST}                            ${DIFF_COLOR}SDLS ${DIFFICULTY} · ${DIFF_NAME}${RST}
 
    ${BOLD}Parámetros comunes a las 4 radios:${RST}
-     SF 7 | BW 125 kHz | CR 4/5 | TX power 20 dBm | syncword private
+     SF 7 | BW 125 kHz | CR 4/5 | TX power 10 dBm | syncword private
 
    ${BOLD}Dificultad SDLS del enlace${RST}
    ┌────────────────────────────────────────────────────────────────┐
@@ -201,8 +202,8 @@ ${BOLD}${MAGENTA}   ╔═══════════════════
    └────────────────────────────────────────────────────────────────┘
      ${DIM}1 = sin cifrado    2 = XOR    3 = AES-128-CTR${RST}
 
-   * El satélite TRANSMITE la TELEMETRÍA en 916 MHz (su R1 -> R0 de la GS).
-   * El satélite RECIBE los TELECOMANDOS en 915 MHz (R1 de la GS -> su R0).
+   * El satélite TRANSMITE la TELEMETRÍA en 433.925 MHz (su R1 -> R0 de la GS).
+   * El satélite RECIBE los TELECOMANDOS en 433.175 MHz (R1 de la GS -> su R0).
 
 EOF
 
