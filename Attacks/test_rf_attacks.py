@@ -35,7 +35,7 @@ class TestFlatSatRFAttacks(unittest.TestCase):
     def test_02_shell_configuration(self):
         """Verify frequency configuration via Cat-Shell (CDC2)."""
         print("\n[TEST] 2. Shell Configuration via CDC2")
-        rf = FlatSatRF(freq=916000000)
+        rf = FlatSatRF(freq=433175000)
         success = rf.configure_radio()
         self.assertTrue(success, "Failed to configure radio over shell port")
         self.assertTrue(rf.configured, "FlatSatRF status 'configured' should be True")
@@ -44,7 +44,7 @@ class TestFlatSatRFAttacks(unittest.TestCase):
     def test_03_rf_transmission(self):
         """Verify transmitting a raw CCSDS packet over RF link."""
         print("\n[TEST] 3. RF Transmission")
-        rf = FlatSatRF(freq=916000000)
+        rf = FlatSatRF(freq=433175000)
         packet = build_ccsds_packet(apid=0x00, payload=b"\x00")
         success = rf.transmit_rf(packet)
         self.assertTrue(success, "RF packet transmission failed")

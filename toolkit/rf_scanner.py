@@ -173,7 +173,7 @@ def scan_frequencies(
 
 def quick_scan(shell_port: str, radio_port: str):
     """Quick scan of the most common FlatSat frequencies."""
-    common = [915000000, 916000000, 868500000, 436703000, 433000000]
+    common = [433175000, 433925000, 915000000, 916000000, 868500000, 436703000, 433000000]
     print("[*] Quick scan: checking most common frequencies")
     scan_frequencies(shell_port, radio_port, common, listen_time=5.0)
 
